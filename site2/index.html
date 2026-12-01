@@ -247,6 +247,21 @@ header{border-radius:12px}.pill,.tabs,.view,.tabs button,.view button,.badge,.ta
 .pay span{color:var(--muted);margin-right:6px}
 .pay b{padding:9px 16px;border:1px solid rgba(139,92,246,.55);border-radius:6px;background:rgba(139,92,246,.14);transition:transform .2s,background .2s}
 .pay b:hover{transform:translateY(-4px) rotateX(18deg);background:rgba(139,92,246,.4)}
+.pay b{display:inline-flex;align-items:center;gap:9px;font-weight:600}
+.pay b svg{width:22px;height:22px;flex:none;border-radius:6px;display:block}
+/* preçário */
+.ordgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,360px);gap:clamp(24px,4vw,56px);align-items:start}
+.ordgrid .sent{font-size:clamp(1.5rem,3.3vw,2.9rem)}
+.price{border:1px solid rgba(139,92,246,.45);border-radius:18px;background:rgba(13,8,24,.72);backdrop-filter:blur(6px);padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.price h3{font:800 1.25rem Unbounded,Inter,sans-serif;letter-spacing:-.02em;margin:4px 0 14px}
+.price ul{list-style:none;margin:0;padding:0}
+.price li{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.14)}
+.price li span{flex:1;min-width:0}
+.price li small{display:block;color:var(--muted);font-size:.78rem}
+.price li b{font:800 1.05rem Unbounded,Inter,sans-serif;color:#c4b5fd;white-space:nowrap}
+.price li b em{font:normal 500 .72rem Inter,sans-serif;color:var(--muted);margin-left:3px}
+.price li.q{border-bottom:0;padding-bottom:2px;margin-top:6px}
+@media(max-width:900px){.ordgrid{grid-template-columns:1fr}.price{margin-top:6px}}
 /* fila */
 .qtrack{display:flex;gap:16px;perspective:1100px;overflow-x:auto;padding:36px 34px 44px}
 .qi{flex:0 0 172px;height:210px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(160deg,#1a1230,#0d0818);padding:18px;display:flex;flex-direction:column;justify-content:space-between;transform:rotateY(calc(var(--i)*-5deg)) translateZ(calc(var(--i)*-26px));transition:transform .3s,box-shadow .3s}
@@ -313,11 +328,15 @@ header{border-radius:12px}.pill,.tabs,.view,.tabs button,.view button,.badge,.ta
 
 <section class="s" id="encomendar"><div class="wrap">
   <div class="order mad">
+    <div class="ordgrid"><div class="ordl">
     <div class="eyebrow mono">05 — Encomendar</div>
     <p class="sent">Quero um <button class="ch" data-k="tipo"></button> para <button class="ch" data-k="plat"></button>, prazo: <button class="ch" data-k="prazo"></button>.</p>
     <p class="sub">As encomendas são feitas por ticket aqui no site. Fica tudo registado.</p>
     <div class="mrow"><button class="pill w" id="newt">Abrir ticket</button><button class="pill" id="chk">Ver o meu ticket</button><span class="mono hint">↑ Clica nas palavras a roxo para mudar</span></div>
-    <div class="pay"><span class="mono">Métodos de pagamento</span><b>Revolut</b><b>MB WAY</b><b>PayPal</b></div>
+    <div class="pay"><span class="mono">Métodos de pagamento</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><path fill="#0a0a0a" d="M8 5h5.3c2.3 0 3.8 1.3 3.8 3.3 0 1.5-.9 2.6-2.3 3.1L17.6 19h-2.8l-2.4-6.1H10.6V19H8V5zm2.6 2.2v3.4h2.5c1 0 1.6-.6 1.6-1.7s-.6-1.7-1.6-1.7h-2.5z"/></svg>Revolut</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#d0121b"/><text x="12" y="11" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="8" fill="#fff">MB</text><text x="12" y="19.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="7" fill="#fff">WAY</text></svg>MB WAY</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><path fill="#003087" d="M7.2 3.5h6.1c2.6 0 4 1.4 3.6 3.8-.5 3-2.5 4.4-5.2 4.4H9.6l-.8 4.8H5.7l1.5-13z"/><path fill="#009cde" d="M9.4 8.3h5c2.4 0 3.7 1.3 3.3 3.6-.5 2.9-2.4 4.2-5 4.2h-1.6l-.7 4.4H7.6l1.8-12.2z"/></svg>PayPal</b></div>
+    </div>
+    <aside class="price" aria-label="Preçário"><div class="eyebrow mono">Preçário</div><h3>Quanto custa</h3><ul><li><span>Hl Normal<small>sem after</small></span><b>5€</b></li><li><span>Hl Avançado<small>com after</small></span><b>10€</b></li><li><span>Duo Tage Normal</span><b>5€<em>/pessoa</em></b></li><li><span>Duo Tage Avançado</span><b>6€<em>/pessoa</em></b></li><li><span>Org Tage Normal</span><b>20€</b></li><li><span>Org Tage Avançado</span><b>30€</b></li><li class="q"><span>Passar a fila</span><b>1€<em>/pessoa</em></b></li></ul></aside>
+    </div>
   </div>
   <div class="queue"><div class="sh" style="margin:54px 0 10px"><div><div class="eyebrow mono">Fila de espera</div><h2 id="qh">Fila <span class="grad">vazia</span></h2></div><p>Há uma fila para edits e outra para thumbs. Vê a tua posição em "Ver o meu ticket".</p></div><div class="tabs" id="qtabs" style="width:fit-content;margin:6px 0 0"></div><div class="qtrack" id="qlist"></div></div>
 </div></section>
