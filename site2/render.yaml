@@ -3,6 +3,7 @@ services:
     name: kappa
     runtime: node
     plan: free
+    rootDir: site2
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /healthz
@@ -12,6 +13,8 @@ services:
       - key: ADMIN_PASS
         sync: false
       - key: DISCORD_WEBHOOK
+        sync: false
+      - key: DISCORD_WEBHOOK_REPLIES
         sync: false
       - key: DATABASE_URL
         sync: false
