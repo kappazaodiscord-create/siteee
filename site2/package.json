@@ -1,0 +1,10 @@
+{
+  "name": "kappa-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site Kappa — edits & thumbs, tickets e fila de espera",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "pg": "^8.11.0" }
+}
