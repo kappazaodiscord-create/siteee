@@ -96,7 +96,7 @@ const ST = /^https:\/\/streamable\.com\/e\/\w+$/, STT = /^https:\/\/cdn-cf-east\
 const pub = t => ({ id: t.id, tipo: t.tipo, texto: t.texto, status: t.status, date: t.date, fila: t.fila, links: t.links || [], imgs: t.imgs || [], replies: t.replies || [] });
 
 /* ---------- login Discord (utilizadores) ---------- */
-const DISCORD_CLIENT_ID = process.env.DISCORD_CLIENT_ID || '';
+const DISCORD_CLIENT_ID = process.env.DISCORD_CLIENT_ID || '1558857721250455683';
 const dCache = new Map();
 setInterval(() => { const n = Date.now(); for (const [k, v] of dCache) if (v.exp < n) dCache.delete(k); }, 600e3).unref();
 // Devolve o ID Discord do dono do token (header X-Discord-Token) ou null se não houver header.
