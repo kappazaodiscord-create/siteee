@@ -2,6 +2,7 @@
 /* Kappa — servidor (Node 18+). Serve o index.html e a API em /api.
    Variáveis de ambiente:
      ADMIN_USER, ADMIN_PASS   (obrigatórias; ADMIN_PASS com 8+ caracteres)
+     DISCORD_CLIENT_ID        (opcional) ID da app Discord; ativa o login de utilizadores (ver tickets sem ID/código)
      DISCORD_WEBHOOK          (opcional) avisos de ticket novo / mensagem nova
      DATABASE_URL             (opcional) Postgres (Neon, Supabase…) para os dados não se perderem
      DATA_DIR                 (opcional) pasta do db.json quando não há DATABASE_URL
@@ -94,6 +95,31 @@ const YT = /^https:\/\/www\.youtube\.com\/embed\/[\w-]{11}$/, YTT = /^https:\/\/
 const ST = /^https:\/\/streamable\.com\/e\/\w+$/, STT = /^https:\/\/cdn-cf-east\.streamable\.com\/image\/\w+\.jpg$/;
 const pub = t => ({ id: t.id, tipo: t.tipo, texto: t.texto, status: t.status, date: t.date, fila: t.fila, links: t.links || [], imgs: t.imgs || [], replies: t.replies || [] });
 
+/* ---------- login Discord (utilizadores) ---------- */
+const DISCORD_CLIENT_ID = process.env.DISCORD_CLIENT_ID || '';
+const dCache = new Map();
+setInterval(() => { const n = Date.now(); for (const [k, v] of dCache) if (v.exp < n) dCache.delete(k); }, 600e3).unref();
+// Devolve o ID Discord do dono do token (header X-Discord-Token) ou null se não houver header.
+// Confirma no Discord que o token foi emitido PARA ESTA app (evita reutilizar tokens de outras apps).
+async function discordUser(req, ip) {
+  const tk = String(req.headers['x-discord-token'] || '').trim();
+  if (!tk) return null;
+  if (!/^[\w.-]{20,200}$/.test(tk)) throw httpErr(401, 'Sessão Discord inválida. Entra de novo.');
+  const hit = dCache.get(tk);
+  if (hit && hit.exp > Date.now()) return hit.id;
+  if (!DISCORD_CLIENT_ID) throw httpErr(503, 'Login Discord não configurado no servidor.');
+  if (limited('d:' + ip, 40, 10 * 60e3)) throw httpErr(429, 'Demasiadas tentativas. Espera uns minutos.');
+  let j;
+  try {
+    const r = await fetch('https://discord.com/api/oauth2/@me', { headers: { Authorization: 'Bearer ' + tk }, signal: AbortSignal.timeout(6000) });
+    if (!r.ok) throw new Error('x');
+    j = await r.json();
+  } catch (e) { throw httpErr(401, 'Sessão Discord expirada. Entra de novo.'); }
+  if (!j || !j.user || !/^\d{5,25}$/.test(String(j.user.id)) || !j.application || j.application.id !== DISCORD_CLIENT_ID) throw httpErr(401, 'Sessão Discord inválida. Entra de novo.');
+  dCache.set(tk, { id: j.user.id, exp: Math.min(Date.now() + 300e3, Date.parse(j.expires) || Infinity) });
+  return j.user.id;
+}
+
 /* ---------- API ---------- */
 async function api(req, res, m, p) {
   const ip = clientIp(req), seg = p.split('/').filter(Boolean);
@@ -119,6 +145,7 @@ async function api(req, res, m, p) {
     const t = { id: newId(), code: crypto.randomBytes(4).toString('hex'), status: 'aberto', date: new Date().toISOString(), replies: [],
       nome: str(b.nome, 60), discord: str(b.discord, 60), tipo: str(b.tipo, 40) || 'Edit', texto: str(b.texto, 1500), links: cleanLinks(b.links), imgs: cleanImgs(b.imgs) };
     if (!t.nome || !t.discord || t.texto.length < 10) throw httpErr(400, 'Preenche o nome, o Discord e descreve o pedido (mínimo 10 caracteres).');
+    const uid = await discordUser(req, ip); if (uid) t.uid = uid; // ticket ligado à conta Discord verificada
     DB.tickets.unshift(t); save('tickets');
     try { notifyDiscord('ticket', t, t.texto, t); } catch (e) {}
     return json(res, 200, { id: t.id, code: t.code });
@@ -143,6 +170,13 @@ async function api(req, res, m, p) {
     (t.replies = t.replies || []).push(r); save('tickets');
     try { notifyDiscord('reply', t, text, r); } catch (e) {}
     return json(res, 200, { ok: true });
+  }
+
+  // tickets do utilizador com login Discord (devolve o code: só o dono verificado o recebe)
+  if (m === 'GET' && p === '/my/tickets') {
+    const uid = await discordUser(req, ip);
+    if (!uid) throw httpErr(401, 'Entra com o Discord para ver os teus tickets.');
+    return json(res, 200, DB.tickets.filter(t => t.uid === uid).map(t => ({ ...pub(t), code: t.code })));
   }
 
   // admin
