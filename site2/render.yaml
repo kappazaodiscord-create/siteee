@@ -2,6 +2,7 @@ services:
   - type: web
     name: kappa
     runtime: node
+    rootDir: site2
     plan: free
     buildCommand: npm install
     startCommand: node server.js
