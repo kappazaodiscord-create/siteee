@@ -249,6 +249,10 @@ header{border-radius:12px}.pill,.tabs,.view,.tabs button,.view button,.badge,.ta
 .pay b:hover{transform:translateY(-4px) rotateX(18deg);background:rgba(139,92,246,.4)}
 .pay b{display:inline-flex;align-items:center;gap:9px;font-weight:600}
 .pay b svg{width:22px;height:22px;flex:none;border-radius:6px;display:block}
+/* login discord */
+.dsc{background:#5865F2!important;border-color:#5865F2!important;color:#fff!important}
+.duser{display:flex;align-items:center;gap:10px;margin-bottom:8px}.duser img{width:34px;height:34px;border-radius:50%}.duser button{margin-left:auto;padding:8px 14px}
+#mylist .tk{cursor:pointer;transition:border-color .2s}#mylist .tk:hover{border-color:var(--o)}
 /* preçário */
 .ordgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,360px);gap:clamp(24px,4vw,56px);align-items:start}
 .ordgrid .sent{font-size:clamp(1.5rem,3.3vw,2.9rem)}
@@ -332,7 +336,7 @@ header{border-radius:12px}.pill,.tabs,.view,.tabs button,.view button,.badge,.ta
     <div class="eyebrow mono">05 — Encomendar</div>
     <p class="sent">Quero um <button class="ch" data-k="tipo"></button> para <button class="ch" data-k="plat"></button>, prazo: <button class="ch" data-k="prazo"></button>.</p>
     <p class="sub">As encomendas são feitas por ticket aqui no site. Fica tudo registado.</p>
-    <div class="mrow"><button class="pill w" id="newt">Abrir ticket</button><button class="pill" id="chk">Ver o meu ticket</button><span class="mono hint">↑ Clica nas palavras a roxo para mudar</span></div>
+    <div class="mrow"><button class="pill w" id="newt">Abrir ticket</button><button class="pill" id="chk">Ver o meu ticket</button><button class="pill dsc" id="dbtn" type="button">Entrar com Discord</button><span class="mono hint">↑ Clica nas palavras a roxo para mudar</span></div>
     <div class="pay"><span class="mono">Métodos de pagamento</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><path fill="#0a0a0a" d="M8 5h5.3c2.3 0 3.8 1.3 3.8 3.3 0 1.5-.9 2.6-2.3 3.1L17.6 19h-2.8l-2.4-6.1H10.6V19H8V5zm2.6 2.2v3.4h2.5c1 0 1.6-.6 1.6-1.7s-.6-1.7-1.6-1.7h-2.5z"/></svg>Revolut</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#d0121b"/><text x="12" y="11" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="8" fill="#fff">MB</text><text x="12" y="19.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="7" fill="#fff">WAY</text></svg>MB WAY</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><path fill="#003087" d="M7.2 3.5h6.1c2.6 0 4 1.4 3.6 3.8-.5 3-2.5 4.4-5.2 4.4H9.6l-.8 4.8H5.7l1.5-13z"/><path fill="#009cde" d="M9.4 8.3h5c2.4 0 3.7 1.3 3.3 3.6-.5 2.9-2.4 4.2-5 4.2h-1.6l-.7 4.4H7.6l1.8-12.2z"/></svg>PayPal</b></div>
     </div>
     <aside class="price" aria-label="Preçário"><div class="eyebrow mono">Preçário</div><h3>Quanto custa</h3><ul><li><span>Hl Normal<small>sem after</small></span><b>5€</b></li><li><span>Hl Avançado<small>com after</small></span><b>10€</b></li><li><span>Duo Tage Normal</span><b>5€<em>/pessoa</em></b></li><li><span>Duo Tage Avançado</span><b>6€<em>/pessoa</em></b></li><li><span>Org Tage Normal</span><b>20€</b></li><li><span>Org Tage Avançado</span><b>30€</b></li><li class="q"><span>Passar a fila</span><b>1€<em>/pessoa</em></b></li></ul></aside>
@@ -346,7 +350,7 @@ header{border-radius:12px}.pill,.tabs,.view,.tabs button,.view button,.badge,.ta
 
 <div class="modal" id="modal"><div class="mb"><div class="mv" id="mv"></div><div class="mi"><div><h3 id="mt"></h3><p id="ms"></p></div><button class="mx" id="mx" aria-label="Fechar">✕</button></div></div></div>
 
-<div class="modal" id="tm"><div class="pn"><h3>Abrir ticket</h3><div id="tf">
+<div class="modal" id="tm"><div class="pn"><h3>Abrir ticket</h3><div id="tlogin"></div><div id="tf">
 <label for="tn">Nome</label><input id="tn" maxlength="60" autocomplete="name">
 <label for="td">Discord</label><input id="td" maxlength="60" placeholder="utilizador">
 <label for="tt">Tipo</label><select id="tt"><option>Edit</option><option>Thumb</option><option>Streamer</option><option>Parceria</option></select>
@@ -354,7 +358,7 @@ header{border-radius:12px}.pill,.tabs,.view,.tabs button,.view button,.badge,.ta
 <label for="tl">Links (um por linha, opcional)</label><textarea id="tl" style="min-height:70px" placeholder="https://…"></textarea>
 <label for="ti">Prints (até 4 imagens, opcional)</label><input id="ti" type="file" accept="image/*" multiple>
 <div class="msg" id="tmsg"></div><div class="row2"><button class="pill" data-close>Cancelar</button><button class="pill w" id="ts">Enviar ticket</button></div></div></div></div>
-<div class="modal" id="cm"><div class="pn"><h3>O meu ticket</h3><div id="cf"><label for="ci">ID do ticket</label><input id="ci" maxlength="20"><label for="cc">Código</label><input id="cc" maxlength="20"><div class="msg err" id="cmsg"></div><div class="row2"><button class="pill" data-close>Fechar</button><button class="pill w" id="cb">Ver ticket</button></div></div><div id="cr"></div></div></div>
+<div class="modal" id="cm"><div class="pn"><h3>O meu ticket</h3><div id="cl"></div><div id="cf"><label for="ci">ID do ticket</label><input id="ci" maxlength="20"><label for="cc">Código</label><input id="cc" maxlength="20"><div class="msg err" id="cmsg"></div><div class="row2"><button class="pill" data-close>Fechar</button><button class="pill w" id="cb">Ver ticket</button></div></div><div id="cr"></div></div></div>
 <div class="modal" id="lb"><img id="lbi" alt="" style="max-width:100%;max-height:88vh;border-radius:12px"></div>
 <div class="modal" id="am"><div class="pn" id="ap"></div></div>
 <script>
@@ -362,6 +366,8 @@ header{border-radius:12px}.pill,.tabs,.view,.tabs button,.view button,.badge,.ta
 const CONFIG = {
   nome:"Kappa",
   api:"/api",   // "/api" = usa o server.js (modo real); "" = modo local de demonstração
+  discordClientId:"", // ID da aplicação Discord (discord.com/developers). Redirect URI = o URL deste site
+  discordRedirect:"", // opcional; por defeito usa o URL atual da página
   webhook:"", // URL do webhook do Discord (modo local). Com api:"/api" deixa vazio e usa o discord-webhook.js no server
   adminUser:"admin",
   adminHash:"240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9" // SHA-256 de "admin123" (só modo local)
@@ -459,9 +465,41 @@ const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new T
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');
 let tok='';try{tok=sessionStorage.getItem('kt')||''}catch(e){}
 const setTok=v=>{tok=v;try{v?sessionStorage.setItem('kt',v):sessionStorage.removeItem('kt')}catch(e){}};
+/* ===== login Discord (implicit grant, sem guardar ID/código) ===== */
+let DU=null;try{DU=JSON.parse(localStorage.getItem('kappa_du')||'null')}catch(e){}
+const dTok=()=>{try{return+localStorage.getItem('kappa_dx')>Date.now()?localStorage.getItem('kappa_dt')||'':''}catch(e){return''}};
+const dIn=()=>!!(DU&&dTok());
+function dBtn(){const b=$('#dbtn');if(b)b.textContent=dIn()?DU.name+' · Sair':'Entrar com Discord'}
+function dLogout(){DU=null;try{['du','dt','dx'].forEach(k=>localStorage.removeItem('kappa_'+k))}catch(e){}dBtn()}
+function dLogin(after){
+  if(!CONFIG.discordClientId){alert('Login Discord por configurar: falta o discordClientId no CONFIG.');return}
+  const st=rid(8);try{sessionStorage.setItem('kappa_st',st);sessionStorage.setItem('kappa_after',after||'')}catch(e){}
+  location.href='https://discord.com/api/oauth2/authorize?'+new URLSearchParams({client_id:CONFIG.discordClientId,redirect_uri:CONFIG.discordRedirect||location.origin+location.pathname,response_type:'token',scope:'identify',state:st})}
+async function dReturn(){
+  const h=new URLSearchParams(location.hash.slice(1)),t=h.get('access_token');if(!t)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  let ok=false;try{ok=h.get('state')===sessionStorage.getItem('kappa_st')}catch(e){}
+  if(!ok)return;
+  try{const r=await fetch('https://discord.com/api/users/@me',{headers:{Authorization:'Bearer '+t}});if(!r.ok)throw 0;const u=await r.json();
+    DU={id:u.id,name:u.global_name||u.username,av:u.avatar?`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64`:''};
+    localStorage.setItem('kappa_du',JSON.stringify(DU));localStorage.setItem('kappa_dt',t);localStorage.setItem('kappa_dx',String(Date.now()+(+h.get('expires_in')||0)*1000))}catch(e){return}
+  dBtn();let a='';try{a=sessionStorage.getItem('kappa_after')||'';sessionStorage.removeItem('kappa_after')}catch(e){}
+  const sec=$('#encomendar');if(sec)sec.scrollIntoView();
+  if(a==='cm')$('#chk').click();else if(a==='tm')$('#newt').click()}
+function tfAuth(){const b=$('#tlogin');
+  if(dIn()){b.innerHTML=`<div class="duser">${DU.av?`<img src="${esc(DU.av)}" alt="">`:''}<span>Ligado como <b>${esc(DU.name)}</b></span></div><div class="msg" style="margin:0 0 6px">O ticket fica ligado à tua conta e vês a resposta sem ID nem código.</div>`;$('#td').value=DU.name;$('#td').readOnly=true;if(!$('#tn').value)$('#tn').value=DU.name}
+  else{b.innerHTML='<button class="pill w dsc" id="tdgo" type="button">Entrar com Discord</button><div class="msg">Opcional: liga o ticket à tua conta e não precisas de guardar ID e código.</div>';$('#tdgo').onclick=()=>dLogin('tm');$('#td').readOnly=false}}
+function cmView(){const cl=$('#cl');$('#cr').innerHTML='';$('#cmsg').textContent='';cl.style.display='';
+  if(!dIn()){cl.innerHTML='<button class="pill w dsc" id="dgo" type="button">Entrar com Discord</button><div class="msg">Entra com o Discord e vês os teus tickets sem ID nem código. Ou usa o ID e o código abaixo.</div>';$('#cf').style.display='';$('#dgo').onclick=()=>dLogin('cm');return}
+  $('#cf').style.display='none';
+  cl.innerHTML=`<div class="duser">${DU.av?`<img src="${esc(DU.av)}" alt="">`:''}<span>${esc(DU.name)}</span><button class="pill" id="dout" type="button">Sair</button></div><div id="mylist"><div class="msg">A carregar…</div></div><div class="row2"><button class="pill" data-close>Fechar</button></div>`;
+  $('#dout').onclick=()=>{dLogout();cmView()};
+  D.mine().then(a=>{const L2=$('#mylist');L2.innerHTML=a.length?a.map(k=>`<div class="tk" data-id="${esc(k.id)}" data-c="${esc(k.code)}"><div class="h"><span>${esc(k.tipo)} · #${esc(k.id)}</span><span class="mono" style="color:var(--o)">${esc(k.status)}</span></div><p>${esc(cut(k.texto,90))}</p></div>`).join(''):'<div class="msg">Ainda não tens tickets nesta conta.</div>';
+    L2.querySelectorAll('[data-id]').forEach(e=>e.onclick=async()=>{try{showTicket(await D.check(e.dataset.id,e.dataset.c),e.dataset.id,e.dataset.c)}catch(x){L2.insertAdjacentHTML('afterbegin',`<div class="msg err">${esc(x.message)}</div>`)}})
+  }).catch(x=>{$('#mylist').innerHTML=`<div class="msg err">${esc(x.message)}</div>`})}
 const L=k=>{try{return JSON.parse(localStorage.getItem('kappa_'+k)||'[]')}catch(e){return[]}};
 const S=(k,v)=>{try{localStorage.setItem('kappa_'+k,JSON.stringify(v))}catch(e){throw new Error('Sem espaço no browser. Usa o server.js.')}};
-async function api(m,p,b){const r=await fetch(CONFIG.api+p,{method:m,headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:b?JSON.stringify(b):undefined});
+async function api(m,p,b){const r=await fetch(CONFIG.api+p,{method:m,headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{}),...(dTok()?{'X-Discord-Token':dTok()}:{})},body:b?JSON.stringify(b):undefined});
   if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Erro '+r.status);return r.json()}
 /* ===== aviso no Discord (webhook) ===== */
 const cut=(v,n)=>{v=String(v==null?'':v);return v.length>n?v.slice(0,n-1)+'…':v};
@@ -481,13 +519,14 @@ const D={
   list:k=>CONFIG.api?api('GET','/'+k):L(k),
   async add(k,it){if(CONFIG.api)return api('POST','/'+k,it);if(it.image){it={...it,thumb:it.image};delete it.image}const a=L(k);a.unshift({id:rid(4),date:new Date().toISOString(),...it});S(k,a)},
   async del(k,id){if(CONFIG.api)return api('DELETE','/'+k+'/'+id);S(k,L(k).filter(x=>x.id!==id))},
-  async newTicket(t){if(CONFIG.api)return api('POST','/tickets',t);const n={id:rid(4),code:rid(3),status:'aberto',date:new Date().toISOString(),replies:[],...t};S('tickets',[n,...L('tickets')]);notifyDiscord('ticket',n,n.texto,n);return{id:n.id,code:n.code}},
+  async newTicket(t){if(CONFIG.api)return api('POST','/tickets',t);const n={id:rid(4),code:rid(3),status:'aberto',date:new Date().toISOString(),replies:[],...t,...(dIn()?{uid:DU.id}:{})};S('tickets',[n,...L('tickets')]);notifyDiscord('ticket',n,n.texto,n);return{id:n.id,code:n.code}},
   async patch(id,o){if(CONFIG.api)return api('PATCH','/tickets/'+id,o);S('tickets',L('tickets').map(t=>t.id===id?{...t,...o}:t))},
   async status(id,status){const o={status};if(status==='aceite')o.acceptedAt=Date.now();return D.patch(id,o)},
   async queue(){const a=CONFIG.api?await api('GET','/queue'):L('tickets').filter(t=>t.status==='aceite');return a.slice().sort((x,y)=>qk(x)-qk(y))},
   async reply(id,text){if(CONFIG.api)return api('POST','/tickets/'+id+'/reply',{text});S('tickets',L('tickets').map(t=>t.id===id?{...t,replies:[...(t.replies||[]),{text,date:new Date().toISOString()}]}:t))},
   async userReply(id,code,text,x={}){if(CONFIG.api)return api('POST','/ticket/reply',{id,code,text,...x});const tk=L('tickets').find(t=>t.id===id&&t.code===code);if(!tk)throw new Error('ID ou código inválido');S('tickets',L('tickets').map(k=>k.id===id?{...k,replies:[...(k.replies||[]),{text,from:'user',date:new Date().toISOString(),...x}]}:k));notifyDiscord('reply',tk,text,x)},
   async check(id,code){if(CONFIG.api)return api('POST','/ticket/check',{id,code});const t=L('tickets').find(t=>t.id===id&&t.code===code);if(!t)throw new Error('ID ou código inválido');return t},
+  async mine(){if(CONFIG.api)return api('GET','/my/tickets');return L('tickets').filter(t=>dIn()&&t.uid===DU.id)},
   async login(u,p){if(CONFIG.api){setTok((await api('POST','/login',{user:u,pass:p})).token);return}
     if(u!==CONFIG.adminUser||await sha(p)!==CONFIG.adminHash)throw new Error('Credenciais inválidas');setTok('local')}
 };
@@ -533,11 +572,12 @@ function qpos(t,id){if(t.status!=='aceite')return;D.queue().then(all=>{const c=q
 /* ===== tickets (utilizador) ===== */
 document.addEventListener('click',e=>{if(e.target.matches('[data-close]'))e.target.closest('.modal').classList.remove('open')});
 document.querySelectorAll('#tm,#am,#cm,#lb').forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove('open')});
-$('#newt').onclick=()=>{$('#tmsg').textContent='';$('#tmsg').className='msg';$('#ts').style.display='';$('#tm').classList.add('open')};
+$('#newt').onclick=()=>{$('#tmsg').textContent='';$('#tmsg').className='msg';$('#ts').style.display='';tfAuth();$('#tm').classList.add('open')};
 $('#ts').onclick=async()=>{const m=$('#tmsg'),t={nome:$('#tn').value.trim(),discord:$('#td').value.trim(),tipo:$('#tt').value,texto:$('#tx').value.trim()};
   if(!t.nome||!t.discord||t.texto.length<10){m.className='msg err';m.textContent='Preenche o nome, o Discord e descreve o pedido (mínimo 10 caracteres).';return}
-  try{Object.assign(t,await collectAtt($('#tl'),$('#ti')));const r=await D.newTicket(t);m.className='msg ok';m.textContent=`Ticket enviado. Guarda o ID ${r.id} e o código ${r.code}: só com eles podes ver a resposta do admin.`;['tn','td','tx','tl','ti'].forEach(i=>$('#'+i).value='')}catch(x){m.className='msg err';m.textContent=x.message}};
-$('#chk').onclick=()=>{$('#cr').innerHTML='';$('#cf').style.display='';$('#cmsg').textContent='';$('#cm').classList.add('open')};
+  try{Object.assign(t,await collectAtt($('#tl'),$('#ti')));const r=await D.newTicket(t);m.className='msg ok';m.textContent=dIn()?'Ticket enviado. Vê a resposta em "Ver o meu ticket" com o teu Discord.':`Ticket enviado. Guarda o ID ${r.id} e o código ${r.code}: só com eles podes ver a resposta do admin.`;['tn','td','tx','tl','ti'].forEach(i=>$('#'+i).value='')}catch(x){m.className='msg err';m.textContent=x.message}};
+$('#chk').onclick=()=>{$('#cm').classList.add('open');cmView()};
+$('#dbtn').onclick=()=>{if(dIn()){dLogout()}else dLogin('')};
 const parseLinks=v=>v.split(/\s+/).filter(l=>/^https?:\/\/\S+$/i.test(l)).slice(0,8).map(l=>l.slice(0,300));
 async function collectAtt(lt,fi){const imgs=[];for(const f of [...fi.files].slice(0,4)){if(f.type.startsWith('image/'))imgs.push(await shrink(f,1000,.7))}return{links:parseLinks(lt.value),imgs}}
 const attHtml=o=>{const l=(o.links||[]).filter(x=>/^https?:\/\//i.test(x)),im=(o.imgs||[]).filter(x=>/^data:image\//.test(x));
@@ -545,9 +585,9 @@ const attHtml=o=>{const l=(o.links||[]).filter(x=>/^https?:\/\//i.test(x)),im=(o
 document.addEventListener('click',e=>{if(e.target.matches('img.attimg')){$('#lbi').src=e.target.src;$('#lb').classList.add('open')}});
 function rpHtml(r,me){const u=r.from==='user';return `<div class="rp${u?' u':''}"><small>${u?(me?'Tu':'Cliente'):'Admin'} · ${new Date(r.date).toLocaleString('pt-PT')}</small>${esc(r.text)}${attHtml(r)}</div>`}
 function showTicket(t,id,code){
-  const closed=t.status==='fechado';$('#cf').style.display='none';
-  $('#cr').innerHTML=`<div class="tk"><div class="h"><span>${esc(t.tipo)}</span><span class="mono" style="color:var(--o)">${esc(t.status)}</span></div><div class="msg" id="qpos"></div><p>${esc(t.texto)}</p>${attHtml(t)}${(t.replies||[]).map(r=>rpHtml(r,true)).join('')||'<div class="msg">Ainda sem resposta do admin.</div>'}</div>${closed?'<div class="msg">Este ticket está fechado.</div>':'<label for="cx">A tua resposta</label><textarea id="cx" maxlength="1500" placeholder="Escreve aqui…"></textarea><label for="cxl">Links (um por linha, opcional)</label><textarea id="cxl" style="min-height:60px" placeholder="https://…"></textarea><label for="cxi">Prints (opcional)</label><input id="cxi" type="file" accept="image/*" multiple><div class="msg err" id="cxm"></div>'}<div class="row2"><button class="pill" data-close>Fechar</button>${closed?'':'<button class="pill w" id="cs">Enviar resposta</button>'}</div>`;
-  qpos(t,id);const b=$('#cs');if(b)b.onclick=async()=>{const v=$('#cx').value.trim();if(!v){$('#cxm').textContent='Escreve uma resposta.';return}
+  const closed=t.status==='fechado';$('#cf').style.display='none';$('#cl').style.display='none';
+  $('#cr').innerHTML=`<div class="tk"><div class="h"><span>${esc(t.tipo)}</span><span class="mono" style="color:var(--o)">${esc(t.status)}</span></div><div class="msg" id="qpos"></div><p>${esc(t.texto)}</p>${attHtml(t)}${(t.replies||[]).map(r=>rpHtml(r,true)).join('')||'<div class="msg">Ainda sem resposta do admin.</div>'}</div>${closed?'<div class="msg">Este ticket está fechado.</div>':'<label for="cx">A tua resposta</label><textarea id="cx" maxlength="1500" placeholder="Escreve aqui…"></textarea><label for="cxl">Links (um por linha, opcional)</label><textarea id="cxl" style="min-height:60px" placeholder="https://…"></textarea><label for="cxi">Prints (opcional)</label><input id="cxi" type="file" accept="image/*" multiple><div class="msg err" id="cxm"></div>'}<div class="row2">${dIn()?'<button class="pill" id="cback">← Os meus tickets</button>':''}<button class="pill" data-close>Fechar</button>${closed?'':'<button class="pill w" id="cs">Enviar resposta</button>'}</div>`;
+  qpos(t,id);const bk=$('#cback');if(bk)bk.onclick=cmView;const b=$('#cs');if(b)b.onclick=async()=>{const v=$('#cx').value.trim();if(!v){$('#cxm').textContent='Escreve uma resposta.';return}
     try{await D.userReply(id,code,v,await collectAtt($('#cxl'),$('#cxi')));showTicket(await D.check(id,code),id,code)}catch(x){$('#cxm').textContent=x.message}}}
 $('#cb').onclick=async()=>{try{const id=$('#ci').value.trim(),code=$('#cc').value.trim();showTicket(await D.check(id,code),id,code)}catch(x){$('#cmsg').textContent=x.message}};
 
@@ -598,6 +638,7 @@ const OPT={tipo:['Edit','Thumb','Stream pack','Parceria'],plat:['YouTube','Twitc
 const drawSent=()=>document.querySelectorAll('.ch').forEach(b=>b.textContent=OPT[b.dataset.k][SEL[b.dataset.k]]);
 document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{const k=b.dataset.k;SEL[k]=(SEL[k]+1)%OPT[k].length;b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl');drawSent()});drawSent();
 $('#newt').addEventListener('click',()=>{const t=OPT.tipo[SEL.tipo];$('#tt').value=t==='Stream pack'?'Streamer':t;if(!$('#tx').value.trim())$('#tx').value=`Quero um ${t.toLowerCase()} para ${OPT.plat[SEL.plat]}, prazo: ${OPT.prazo[SEL.prazo]}. `});
+dBtn();dReturn();
 </script>
 </body>
 </html>
