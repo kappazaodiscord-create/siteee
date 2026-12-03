@@ -268,6 +268,14 @@ section.s::before{content:"";position:absolute;width:900px;height:900px;border-r
 section.s:nth-of-type(odd)::before{left:-340px}
 section.s:nth-of-type(even)::before{right:-340px;background:radial-gradient(closest-side,rgba(236,72,153,.10),transparent)}
 section.s:nth-of-type(3n)::before{background:radial-gradient(closest-side,rgba(59,130,246,.12),transparent)}
+/* barras de scroll com o estilo do site */
+html::-webkit-scrollbar,.pn::-webkit-scrollbar,.qtrack::-webkit-scrollbar{width:10px;height:8px}
+html::-webkit-scrollbar-track,.pn::-webkit-scrollbar-track{background:#0a0712}
+.qtrack::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:999px;margin:0 30px}
+html::-webkit-scrollbar-thumb,.pn::-webkit-scrollbar-thumb,.qtrack::-webkit-scrollbar-thumb{border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#c084fc)}
+html::-webkit-scrollbar-thumb,.pn::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8b5cf6,#c084fc);border:2px solid #0a0712}
+html::-webkit-scrollbar-thumb:hover,.pn::-webkit-scrollbar-thumb:hover,.qtrack::-webkit-scrollbar-thumb:hover{background:#a78bfa}
+@supports not selector(::-webkit-scrollbar){html,.pn,.qtrack{scrollbar-width:thin;scrollbar-color:#8b5cf6 rgba(255,255,255,.06)}}
 /* layout largo: aproveita os lados em ecrãs grandes */
 .grid{grid-auto-flow:dense}
 @media(min-width:1400px){.grid{grid-template-columns:repeat(5,1fr)}.about{gap:80px}.ordgrid{grid-template-columns:minmax(0,1fr) minmax(320px,440px)}}
