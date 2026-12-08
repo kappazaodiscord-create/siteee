@@ -280,7 +280,6 @@ html::-webkit-scrollbar-thumb:hover,.pn::-webkit-scrollbar-thumb:hover,.qtrack::
 .grid{grid-auto-flow:dense}
 @media(min-width:1400px){.grid{grid-template-columns:repeat(5,1fr)}.about{gap:80px}.ordgrid{grid-template-columns:minmax(0,1fr) minmax(320px,440px)}}
 @media(min-width:1800px){.grid{grid-template-columns:repeat(6,1fr)}.pgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* preçário */
 .ordgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,360px);gap:clamp(24px,4vw,56px);align-items:start}
 .ordgrid .sent{font-size:clamp(1.5rem,3.3vw,2.9rem)}
@@ -449,8 +448,7 @@ function buildRing(){rig.querySelectorAll('.pane').forEach(n=>n.remove());panes=
     const a=i*2.4,r=1+(i%3)*.22;el.onclick=()=>openModal(p,i);rig.appendChild(el);panes.push({el,x:Math.cos(a)*380*r,y:Math.sin(a)*240*r,z:((i%4)-1.5)*190,r:-Math.cos(a)*25})})}
 let tx=0,ty=0,cx=0,cy=0;addEventListener('mousemove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
 let heroOn=true;if('IntersectionObserver' in window)new IntersectionObserver(e=>heroOn=e[0].isIntersecting).observe(rig.parentElement);
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-(function loop(t){if(!heroOn||document.hidden||RM){requestAnimationFrame(loop);return}cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+(function loop(t){if(!heroOn||document.hidden){requestAnimationFrame(loop);return}cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
   rig.style.transform=`rotateX(${-cy*28+Math.cos(t/2300)*5}deg) rotateY(${cx*55+Math.sin(t/1900)*16}deg)`;
   panes.forEach((p,i)=>p.el.style.transform=`translate3d(${p.x}px,${p.y+Math.sin(t/1100+i*1.7)*16}px,${p.z}px) rotateY(${p.r}deg) translate(-50%,-50%)`);
   requestAnimationFrame(loop)})(0);
